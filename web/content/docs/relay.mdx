@@ -21,6 +21,14 @@ Lorca's relay is the same program you can run yourself: a single binary, `lorca-
 lorca-relay --bind 0.0.0.0:8787 --db lorca-relay.db
 ```
 
+On Apple Silicon, download `lorca-relay-macos-aarch64.tar.gz` and its `.sha256` file from a [relay release](https://github.com/egoist/lorca/releases?q=relay-v). The binary is not Developer ID signed or notarized.
+
+```bash
+shasum -a 256 -c lorca-relay-macos-aarch64.tar.gz.sha256 &&
+  tar -xzf lorca-relay-macos-aarch64.tar.gz &&
+  ./lorca-relay --bind 127.0.0.1:8787 --db lorca-relay.db
+```
+
 Put it behind HTTPS with a reverse proxy such as Caddy or nginx (WebSocket upgrades must pass through), and add `--trust-proxy` so rate limits see real client addresses.
 
 ### Point Lorca at it

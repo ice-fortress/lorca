@@ -4,6 +4,8 @@ The relay stores public keys and ciphertext and forwards blobs between an identi
 
 Every flag has an environment variable, listed by `lorca-relay --help`.
 
+On Apple Silicon, [relay releases](https://github.com/egoist/lorca/releases?q=relay-v) include `lorca-relay-macos-aarch64.tar.gz` and its SHA-256 checksum. The binary is not Developer ID signed or notarized. See [Run your own relay](../../web/content/docs/relay.mdx#run-your-own-relay) to verify and run it.
+
 ## Deploy on Railway
 
 1. Create a service from this repository and leave **Root Directory** empty: the [`Dockerfile`](Dockerfile) builds with the whole Cargo workspace as context. In the service's **Settings**, set **Healthcheck Path** to `/v1/health`, and **Watch Paths** to `/crates/relay/**`, `/Cargo.toml`, and `/Cargo.lock` so that pushes elsewhere in the repo leave the relay running. Lorca's own relay watches the `relay` branch (**Settings › Source › Branch**), and a deploy is a push of main to it: `git push origin main:relay`.

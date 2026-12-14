@@ -8,5 +8,7 @@ The [Release relay workflow](../../.github/workflows/release-relay.yml) publishe
 
 The build matrix uses native `ubuntu-24.04` (amd64) and `ubuntu-24.04-arm` (arm64) runners, with separate caches. Each pushes by digest; after both succeed, the publish job combines their digests into the tagged multi-platform image.
 
+After tag validation, a separate macOS job builds `lorca-relay` for Apple Silicon. Its publish job creates the tag's GitHub release without marking it latest and uploads the archive and SHA-256 checksum. Reruns replace those two assets. Image publication and deployment proceed independently.
+
 After publishing, the workflow's `deploy` job calls Dokploy's `/api/application.deploy` using the `DOKPLOY_URL`, `DOKPLOY_API_KEY`, and `DOKPLOY_APPLICATION_ID` repository secrets. The Dokploy application uses `ghcr.io/egoist/lorca-relay:latest`, so the requested deployment pulls the published image. A successful API response acknowledges the deployment request; Dokploy's deployment logs and the relay health endpoint establish rollout success. [Automatic Dokploy deployment](../../crates/relay/README.md#automatic-dokploy-deployment) covers configuration and retries.
 
